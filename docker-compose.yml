@@ -1,19 +1,19 @@
-version: '3.8'
+version: "3.8"
 
 services:
   directus:
-    image: directus/directus:11.14.1 # latest
-    container_name: directus
+    image: directus/directus:11.1.0
     ports:
       - "8055:8055"
+    volumes:
+      - ./database.sqlite:/data/database.sqlite
+      - ./uploads:/directus/uploads
     environment:
+      KEY: supersecretkey
+      SECRET: supersecretsecret
       DB_CLIENT: sqlite3
-      DB_FILENAME: /data/database.sqlite
+      DB_FILENAME: /database/database.sqlite
       ADMIN_EMAIL: admin@example.com
       ADMIN_PASSWORD: admin123
       CORS_ENABLED: "true"
       CORS_ORIGIN: "*"
-    volumes:
-      - ./database.sqlite:/data/database.sqlite
-      - ./uploads:/directus/uploads
-    restart: unless-stopped
