@@ -15,5 +15,5 @@ services:
       HOST: 0.0.0.0
       PORT: 8055
     volumes:
-      - ./database.sqlite:/data/database.sqlite
+      - ./database.sqlite:/datatabase/database.sqlite
       - ./uploads:/directus/uploads
